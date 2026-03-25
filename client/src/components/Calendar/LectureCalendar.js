@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const LectureCalendar = () => {
   // Sample data for calendar events
-  const [events, setEvents] = useState([
+  const [events] = useState([
     { id: 1, title: 'CS101 Lecture', type: 'lecture', date: '2023-06-12', time: '10:00 AM - 11:30 AM', location: 'Hall A-101' },
     { id: 2, title: 'MATH201 Lecture', type: 'lecture', date: '2023-06-12', time: '1:00 PM - 2:30 PM', location: 'Hall B-205' },
     { id: 3, title: 'CS101 Lab Session', type: 'lab', date: '2023-06-13', time: '2:00 PM - 4:00 PM', location: 'Computer Lab 3' },
@@ -13,8 +13,7 @@ const LectureCalendar = () => {
     { id: 8, title: 'PHYS101 Lab Session', type: 'lab', date: '2023-06-16', time: '1:00 PM - 3:00 PM', location: 'Physics Lab 2' },
   ]);
 
-  // State for current view and date
-  const [currentView, setCurrentView] = useState('week');
+  // State for current date
   const [currentDate, setCurrentDate] = useState(new Date('2023-06-12'));
   
   // Generate days for the week view

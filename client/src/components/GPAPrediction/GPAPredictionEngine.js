@@ -18,7 +18,7 @@ const GPAPredictionEngine = () => {
   );
 
   // State for current and predicted GPA
-  const [currentGPA, setCurrentGPA] = useState(3.42);
+  const [currentGPA] = useState(3.42);
   const [predictedGPA, setPredictedGPA] = useState(3.42);
 
   // Grade point values

@@ -2,55 +2,59 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
 
-const AdminDashboard = () => {
+const FacultyDashboard = () => {
   const navigate = useNavigate();
-  const [adminInfo, setAdminInfo] = useState({
+  
+  // Faculty information state
+  const [facultyInfo, setFacultyInfo] = useState({
     name: '',
     department: '',
-    role: 'Admin'
+    role: 'Faculty'
   });
   
-  const [stats, setStats] = useState({
-    totalStudents: 1250,
-    totalCourses: 48,
-    activeAssignments: 32,
-    pendingQueries: 15
+  // Dashboard statistics
+  const [stats] = useState({
+    totalCourses: 3,
+    totalStudents: 85,
+    activeAssignments: 5,
+    pendingGrades: 12
   });
   
-  const [recentActivities, setRecentActivities] = useState([
-    { id: 1, type: 'course', action: 'New course added', details: 'Advanced Database Systems', timestamp: '2 hours ago' },
-    { id: 2, type: 'student', action: 'Student enrollment', details: '15 new students enrolled in Computer Networks', timestamp: '5 hours ago' },
-    { id: 3, type: 'assignment', action: 'Assignment deadline updated', details: 'Data Structures Project deadline extended', timestamp: '1 day ago' },
-    { id: 4, type: 'query', action: 'Query resolved', details: 'Resolved 8 student queries about the upcoming exams', timestamp: '1 day ago' },
-    { id: 5, type: 'announcement', action: 'Announcement published', details: 'End semester examination schedule published', timestamp: '2 days ago' },
+  // Recent activities
+  const [recentActivities] = useState([
+    { id: 1, type: 'assignment', action: 'Assignment Created', details: 'Created "Database Design Project" for CS301', timestamp: '2 hours ago' },
+    { id: 2, type: 'grade', action: 'Grades Updated', details: 'Updated grades for CS101 midterm exam', timestamp: '1 day ago' },
+    { id: 3, type: 'course', action: 'Course Material Updated', details: 'Added new lecture notes to CS202', timestamp: '2 days ago' },
+    { id: 4, type: 'student', action: 'Student Query Resolved', details: 'Answered question from Emily Brown about assignment', timestamp: '3 days ago' },
   ]);
   
+  // Pending tasks
   const [pendingTasks, setPendingTasks] = useState([
-    { id: 1, task: 'Review assignment submissions for Data Structures', deadline: '2023-06-15', priority: 'High' },
-    { id: 2, task: 'Prepare question paper for mid-term exams', deadline: '2023-06-20', priority: 'High' },
+    { id: 1, task: 'Grade CS101 assignments', deadline: '2023-06-10', priority: 'High' },
+    { id: 2, task: 'Prepare lecture slides for next week', deadline: '2023-06-15', priority: 'High' },
     { id: 3, task: 'Respond to student queries in the forum', deadline: '2023-06-12', priority: 'Medium' },
     { id: 4, task: 'Update course materials for Programming Fundamentals', deadline: '2023-06-25', priority: 'Medium' },
-    { id: 5, task: 'Schedule faculty meeting for curriculum review', deadline: '2023-06-18', priority: 'Low' },
+    { id: 5, task: 'Office hours - Tuesday 2-4pm', deadline: '2023-06-18', priority: 'Low' },
   ]);
 
   useEffect(() => {
-    // Check if user is authenticated as admin
+    // Check if user is authenticated as faculty
     const isAuthenticated = localStorage.getItem('isAuthenticated');
     const userType = localStorage.getItem('userType');
     
-    if (!isAuthenticated || userType !== 'admin') {
+    if (!isAuthenticated || userType !== 'faculty') {
       navigate('/login');
       return;
     }
     
-    // Load admin info from localStorage (in a real app, this would come from an API)
-    const userName = localStorage.getItem('userName') || 'Admin User';
+    // Load faculty info from localStorage (in a real app, this would come from an API)
+    const userName = localStorage.getItem('userName') || 'Faculty User';
     const userDepartment = localStorage.getItem('userDepartment') || 'Computer Science';
     
-    setAdminInfo({
+    setFacultyInfo({
       name: userName,
       department: userDepartment,
-      role: 'Admin'
+      role: 'Faculty'
     });
   }, [navigate]);
 
@@ -61,29 +65,29 @@ const AdminDashboard = () => {
   return (
     <div className="admin-dashboard">
       <div className="dashboard-header">
-        <h1>Admin Dashboard</h1>
+        <h1>Faculty Dashboard</h1>
         <div className="admin-info">
-          <h3>{adminInfo.name}</h3>
-          <p>{adminInfo.department} Department | {adminInfo.role}</p>
+          <h3>{facultyInfo.name}</h3>
+          <p>{facultyInfo.department} Department | {facultyInfo.role}</p>
         </div>
       </div>
       
       <div className="dashboard-stats">
         <div className="stat-card">
-          <h3>{stats.totalStudents}</h3>
-          <p>Total Students</p>
+          <h3>{stats.totalCourses}</h3>
+          <p>My Courses</p>
         </div>
         <div className="stat-card">
-          <h3>{stats.totalCourses}</h3>
-          <p>Total Courses</p>
+          <h3>{stats.totalStudents}</h3>
+          <p>Total Students</p>
         </div>
         <div className="stat-card">
           <h3>{stats.activeAssignments}</h3>
           <p>Active Assignments</p>
         </div>
         <div className="stat-card">
-          <h3>{stats.pendingQueries}</h3>
-          <p>Pending Queries</p>
+          <h3>{stats.pendingGrades}</h3>
+          <p>Pending Grades</p>
         </div>
       </div>
       
@@ -97,7 +101,7 @@ const AdminDashboard = () => {
                   {activity.type === 'course' && <i className="fas fa-book"></i>}
                   {activity.type === 'student' && <i className="fas fa-user-graduate"></i>}
                   {activity.type === 'assignment' && <i className="fas fa-tasks"></i>}
-                  {activity.type === 'query' && <i className="fas fa-question-circle"></i>}
+                  {activity.type === 'grade' && <i className="fas fa-chart-bar"></i>}
                   {activity.type === 'announcement' && <i className="fas fa-bullhorn"></i>}
                 </div>
                 <div className="activity-details">
@@ -135,14 +139,14 @@ const AdminDashboard = () => {
       <div className="quick-actions">
         <h2>Quick Actions</h2>
         <div className="action-buttons">
-          <button onClick={() => navigate('/admin/courses')}>Manage Courses</button>
-          <button onClick={() => navigate('/admin/students')}>View Students</button>
-          <button onClick={() => navigate('/admin/assignments')}>Manage Assignments</button>
-          <button onClick={() => navigate('/admin/announcements')}>Create Announcement</button>
+          <button onClick={() => navigate('/faculty/courses')}>Manage Courses</button>
+          <button onClick={() => navigate('/faculty/students')}>View Students</button>
+          <button onClick={() => navigate('/faculty/assignments')}>Manage Assignments</button>
+          <button onClick={() => navigate('/faculty/grades')}>Grade Assignments</button>
         </div>
       </div>
     </div>
   );
 };
 
-export default AdminDashboard;
+export default FacultyDashboard;

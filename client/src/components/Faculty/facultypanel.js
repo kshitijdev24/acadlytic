@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 
 const FacultyPanel = () => {
   // Sample data for demonstration
-  const [courses, setCourses] = useState([
+  const [courses] = useState([
     { id: 1, code: 'CS101', name: 'Introduction to Computer Science', students: 35, avgGrade: 'B+' },
     { id: 2, code: 'CS202', name: 'Data Structures and Algorithms', students: 28, avgGrade: 'B' },
     { id: 3, code: 'CS301', name: 'Database Systems', students: 22, avgGrade: 'B-' },
   ]);
 
-  const [students, setStudents] = useState([
+  const [students] = useState([
     { id: 1, name: 'John Doe', studentId: 'S10001', course: 'CS101', attendance: '92%', grade: 'A-' },
     { id: 2, name: 'Jane Smith', studentId: 'S10002', course: 'CS101', attendance: '88%', grade: 'B+' },
     { id: 3, name: 'Michael Johnson', studentId: 'S10015', course: 'CS101', attendance: '95%', grade: 'A' },
@@ -16,7 +16,7 @@ const FacultyPanel = () => {
     { id: 5, name: 'David Wilson', studentId: 'S10045', course: 'CS202', attendance: '78%', grade: 'C+' },
   ]);
 
-  const [assignments, setAssignments] = useState([
+  const [assignments] = useState([
     { id: 1, title: 'Programming Assignment 3', course: 'CS101', dueDate: '2023-06-15', submissionCount: 30 },
     { id: 2, title: 'Database Design Project', course: 'CS301', dueDate: '2023-06-22', submissionCount: 18 },
     { id: 3, title: 'Algorithm Analysis', course: 'CS202', dueDate: '2023-06-10', submissionCount: 25 },

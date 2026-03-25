@@ -10,7 +10,6 @@ const NotificationCenter = () => {
     unreadCount, 
     loading, 
     error, 
-    fetchNotifications,
     markAsRead: handleMarkAsRead,
     markAllAsRead: handleMarkAllAsRead,
     deleteNotification: handleDeleteNotification,

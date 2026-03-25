@@ -31,7 +31,6 @@ function App() {
     // Check if user is authenticated from localStorage
     const authStatus = localStorage.getItem('isAuthenticated');
     const storedUserType = localStorage.getItem('userType');
-    const isGuest = localStorage.getItem('isGuest');
     
     if (authStatus === 'true' && storedUserType) {
       setIsAuthenticated(true);
